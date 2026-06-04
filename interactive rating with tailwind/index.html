@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Mentor | Interactive rating component</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-900 text-gray-500 flex justify-center items-center h-screen">
+    <div class="card pageOne bg-gray-800 sm:p-8 p-4 flex flex-col gap-4 max-w-[400px] rounded-xl ">
+        <div class="my-4">
+            <img src="./images/icon-star.svg" alt="star icon" class="w-6">
+        </div>
+        <div class="mb-4 ">
+            <h1 class="text-gray-100 font-bold mb-2 sm:text-3xl text-xl">How did we do?</h1>
+            <p class="sm:text-base text-sm">Please let us know how we did with your support request. All feedback is appreciated to help us improve our offering!</p>
+        </div>
+        <div class="flex justify-evenly mb-4">
+            <button class="rate rounded-full bg-gray-700 sm:w-12 sm:h-12 w-10 h-10 hover:bg-amber-700 hover:text-black">1</button>
+            <button class="rate rounded-full bg-gray-700 sm:w-12 sm:h-12 w-10 h-10  hover:bg-amber-700 hover:text-black">2</button>
+            <button class="rate rounded-full bg-gray-700 sm:w-12 sm:h-12 w-10 h-10  hover:bg-amber-700 hover:text-black">3</button>
+            <button class="rate rounded-full bg-gray-700 sm:w-12 sm:h-12 w-10 h-10  hover:bg-amber-700 hover:text-black">4</button>
+            <button class="rate rounded-full bg-gray-700 sm:w-12 sm:h-12 w-10 h-10  hover:bg-amber-700 hover:text-black">5</button>
+        </div>
+        <div class="flex justify-center">
+            <button class="submitB w-[90%] flex justify-center p-3 bg-amber-700 rounded-3xl text-black cursor-pointer">submit</button>
+        </div>
+    </div>
+
+
+    <div class="card pageTwo bg-gray-800 p-8 flex flex-col gap-4 max-w-[400px] rounded-xl justify-center items-center hidden">
+        <div class="mb-8">
+            <img src="./images/illustration-thank-you.svg" alt="illustration thank you" class="w-40%">
+        </div>
+        <div class="select py-2 px-8 bg-gray-700 rounded-3xl text-amber-700 mb-8 text-sm sm:text-base">
+            <p>You selected <span class="number"></span> out of 5</p>
+        </div>
+        <h2 class="font-bold text-2xl">Thank you!</h2>
+        <div class="">
+            <p class="text-center">We appreciate you taking the time to give a rating. If you ever need more support, don’t hesitate to get in touch!</p>
+        </div>
+    </div>
+    <script>
+        let selectedRate;
+        document.querySelectorAll('.rate').forEach(b => {
+            b.addEventListener('click', () => {
+                if(b.classList.contains('bg-white')){
+                    b.classList.remove('bg-white', 'text-black');
+                    selectedRate = undefined;
+                }else{
+                    document.querySelectorAll('.rate').forEach(bp => {
+                        bp.classList.remove('bg-white', 'text-black');
+                    });
+                    b.classList.add('bg-white', 'text-black');
+                    selectedRate = b.innerHTML;
+                }
+            });
+            
+        });
+        
+        document.querySelector('.submitB').addEventListener('click', ()=>{
+            console.log(selectedRate);
+            if(selectedRate){
+                document.querySelector('.pageOne').classList.add('hidden');
+                document.querySelector('.pageTwo').classList.remove('hidden');
+                document.querySelector('span').innerHTML = selectedRate;
+            }
+        });
+    </script>
+</body>
+</html>
